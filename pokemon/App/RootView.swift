@@ -1,17 +1,25 @@
-import SwiftUI
-import Playgrounds
+//
+//  RootView.swift
+//  pokemon
+//
+//  Created by Soar on 2026-12-30.
+//
 
-struct ContentView: View {
+import SwiftUI
+
+struct RootView: View {
+    @State private var searchViewModel = SearchViewModel()
+
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        NavigationStack {
+            SearchView(viewModel: searchViewModel)
+                .navigationDestination(for: Pokemon.self) { pokemon in
+                    DetailView(pokemon: pokemon)
+                }
+        }
     }
 }
 
 #Preview {
-    ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+    RootView()
 }
